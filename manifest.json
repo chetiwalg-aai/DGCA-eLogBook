@@ -1,9 +1,9 @@
 {
-  "manifest_version": 3,
-  "name": "DGCA eLogBook Assist Extension",
-  "version": "2.1.16",
-  "description": "Parse data from AAI EGCAexport and assist in filling DGCA eLogBook entries",
-  "browser_specific_settings": {
+	"manifest_version": 3,
+	"name": "DGCA eLogBook Assist Extension",
+	"version": "2.1.18",
+	"description": "Parse data from AAI EGCAexport and assist in filling DGCA eLogBook entries",
+	"browser_specific_settings": {
 		"gecko": {
 			"id": "egca-autofill-selfhosted@chetiwalg",
 			"strict_min_version": "128.0",
@@ -15,7 +15,7 @@
 			}
 		}
 	},
-  "permissions": [
+	"permissions": [
     "activeTab",
     "scripting",
     "storage"
@@ -37,6 +37,16 @@
     },
     {
       "matches": [
+        "https://iamatc.aai.aero/atc/egca-export*"
+      ],
+      "js": [
+        "egca-bridge-main.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "https://www.dgca.gov.in/digigov-portal/web?*"
       ],
       "js": [
@@ -44,16 +54,6 @@
       ],
       "world": "MAIN",
       "run_at": "document_start"
-    },
-    {
-      "matches": [
-        "https://iamatc.aai.aero/atc/egca-export*"
-      ],
-      "js": [
-        "dgca-session-keepalive.js"
-      ],
-      "world": "MAIN",
-      "run_at": "document_idle"
     },
     {
       "matches": [

@@ -477,7 +477,7 @@
 					setInput('examiner', raw.INSTRUCTOR_LICENSE);
 					await waitForValue('trainer');
 				}
-				if (raw.NEWLY_ESTAB_UNIT_CHECK) ensureCheckbox('isAtsUnitChecked', true);
+				if (/^(Y|YES|TRUE|1)$/i.test(String(raw.NEWLY_ESTAB_UNIT_CHECK || '').trim())) ensureCheckbox('isAtsUnitChecked', true);
 				break;
 
 			case 'Instruction':
